@@ -1,0 +1,209 @@
+{
+  "created_utc": "2026-11-08T10:10:16+00:00",
+  "source_notebook": "05_hyperparameter_tuning.ipynb",
+  "features": [
+    "hour",
+    "time_of_day",
+    "is_night",
+    "Day_of_week",
+    "is_weekend",
+    "Light_conditions",
+    "Weather_conditions",
+    "Road_surface_conditions",
+    "Road_surface_type",
+    "Road_alignment",
+    "Lanes_or_Medians",
+    "Types_of_Junction",
+    "Area_accident_occurred",
+    "Age_band_of_driver",
+    "Driving_experience",
+    "Type_of_vehicle",
+    "Cause_of_accident"
+  ],
+  "split": {
+    "test_size": 0.2,
+    "random_seed": 42,
+    "cv_folds": 5
+  },
+  "selection_rule": "max CV macro_f1 with mean CV fatal recall >= 0.3",
+  "search_budget": {
+    "XGBoost": 40,
+    "RandomForest": 30,
+    "KNN": 30,
+    "SVM": 20,
+    "LogReg": 15
+  },
+  "winner": "RandomForest",
+  "models": {
+    "XGBoost": {
+      "best_params": {
+        "model__colsample_bytree": "0.9631316254094501",
+        "model__learning_rate": "0.010026522473407051",
+        "model__max_depth": "5",
+        "model__min_child_weight": "21",
+        "model__n_estimators": "260",
+        "model__reg_lambda": "0.567080778137143",
+        "model__subsample": "0.8099025726528951",
+        "sampler": "RandomOverSampler(random_state=42, sampling_strategy=MinorityShare(1.0))"
+      },
+      "cv": {
+        "ref CV macro-F1": 0.3684,
+        "tuned CV macro-F1": 0.3223,
+        "\u00b1 (fold std)": 0.0093,
+        "gain": -0.0461,
+        "ref fatal recall": 0.1729,
+        "tuned fatal recall": 0.4329,
+        "tuned fatal precision": 0.0321,
+        "tuned serious recall": 0.3637,
+        "tuned balanced acc": 0.4473,
+        "ref train\u2212CV gap": 0.3011,
+        "tuned train\u2212CV gap": 0.0677
+      },
+      "test": {
+        "train macro-F1": 0.3778,
+        "CV macro-F1": 0.3223,
+        "test accuracy": 0.53,
+        "test balanced_accuracy": 0.4963,
+        "test macro_f1": 0.3356,
+        "test serious_recall": 0.3868,
+        "test serious_precision": 0.1912,
+        "test fatal_recall": 0.5484,
+        "test fatal_precision": 0.0383
+      },
+      "model_file": "models/model1_xgboost_tuned.joblib"
+    },
+    "RandomForest": {
+      "best_params": {
+        "model__class_weight": "balanced",
+        "model__max_depth": "8",
+        "model__max_features": "0.3",
+        "model__min_samples_leaf": "1",
+        "model__n_estimators": "326",
+        "sampler": "RandomOverSampler(random_state=42, sampling_strategy=MinorityShare(1.0))"
+      },
+      "cv": {
+        "ref CV macro-F1": 0.382,
+        "tuned CV macro-F1": 0.3816,
+        "\u00b1 (fold std)": 0.0137,
+        "gain": -0.0005,
+        "ref fatal recall": 0.0397,
+        "tuned fatal recall": 0.3938,
+        "tuned fatal precision": 0.0585,
+        "tuned serious recall": 0.3235,
+        "tuned balanced acc": 0.4781,
+        "ref train\u2212CV gap": 0.6179,
+        "tuned train\u2212CV gap": 0.2035
+      },
+      "test": {
+        "train macro-F1": 0.547,
+        "CV macro-F1": 0.3816,
+        "test accuracy": 0.6465,
+        "test balanced_accuracy": 0.5073,
+        "test macro_f1": 0.3871,
+        "test serious_recall": 0.3754,
+        "test serious_precision": 0.2298,
+        "test fatal_recall": 0.4516,
+        "test fatal_precision": 0.0558
+      },
+      "model_file": "models/model1_randomforest_tuned.joblib"
+    },
+    "KNN": {
+      "best_params": {
+        "model__n_neighbors": "11",
+        "model__p": "2",
+        "model__weights": "uniform",
+        "sampler": "RandomOverSampler(random_state=42, sampling_strategy=MinorityShare(0.25))"
+      },
+      "cv": {
+        "ref CV macro-F1": 0.3797,
+        "tuned CV macro-F1": 0.3773,
+        "\u00b1 (fold std)": 0.0066,
+        "gain": -0.0025,
+        "ref fatal recall": 0.3068,
+        "tuned fatal recall": 0.472,
+        "tuned fatal precision": 0.074,
+        "tuned serious recall": 0.0854,
+        "tuned balanced acc": 0.4818,
+        "ref train\u2212CV gap": 0.2624,
+        "tuned train\u2212CV gap": 0.104
+      },
+      "test": {
+        "train macro-F1": 0.488,
+        "CV macro-F1": 0.3773,
+        "test accuracy": 0.7808,
+        "test balanced_accuracy": 0.4937,
+        "test macro_f1": 0.389,
+        "test serious_recall": 0.0974,
+        "test serious_precision": 0.3208,
+        "test fatal_recall": 0.4839,
+        "test fatal_precision": 0.0789
+      },
+      "model_file": "models/model1_knn_tuned.joblib"
+    },
+    "SVM": {
+      "best_params": {
+        "model__C": "0.13927723945289014",
+        "model__class_weight": "balanced",
+        "model__gamma": "0.007955537581329901",
+        "sampler": "RandomOverSampler(random_state=42, sampling_strategy=MinorityShare(0.25))"
+      },
+      "cv": {
+        "ref CV macro-F1": 0.3664,
+        "tuned CV macro-F1": 0.3096,
+        "\u00b1 (fold std)": 0.0127,
+        "gain": -0.0567,
+        "ref fatal recall": 0.0554,
+        "tuned fatal recall": 0.4477,
+        "tuned fatal precision": 0.0234,
+        "tuned serious recall": 0.1542,
+        "tuned balanced acc": 0.4107,
+        "ref train\u2212CV gap": 0.3515,
+        "tuned train\u2212CV gap": 0.0078
+      },
+      "test": {
+        "train macro-F1": 0.3119,
+        "CV macro-F1": 0.3096,
+        "test accuracy": 0.5536,
+        "test balanced_accuracy": 0.4316,
+        "test macro_f1": 0.3006,
+        "test serious_recall": 0.1203,
+        "test serious_precision": 0.1377,
+        "test fatal_recall": 0.5484,
+        "test fatal_precision": 0.0271
+      },
+      "model_file": "models/model1_svm_tuned.joblib"
+    },
+    "LogReg": {
+      "best_params": {
+        "model__C": "0.03549878832196503",
+        "model__class_weight": "balanced",
+        "sampler": "RandomOverSampler(random_state=42, sampling_strategy=MinorityShare(0.1))"
+      },
+      "cv": {
+        "ref CV macro-F1": 0.3255,
+        "tuned CV macro-F1": 0.2955,
+        "\u00b1 (fold std)": 0.0061,
+        "gain": -0.03,
+        "ref fatal recall": 0.2271,
+        "tuned fatal recall": 0.4406,
+        "tuned fatal precision": 0.0221,
+        "tuned serious recall": 0.3472,
+        "tuned balanced acc": 0.4207,
+        "ref train\u2212CV gap": 0.0233,
+        "tuned train\u2212CV gap": 0.0264
+      },
+      "test": {
+        "train macro-F1": 0.3204,
+        "CV macro-F1": 0.2955,
+        "test accuracy": 0.4712,
+        "test balanced_accuracy": 0.4511,
+        "test macro_f1": 0.3082,
+        "test serious_recall": 0.384,
+        "test serious_precision": 0.1864,
+        "test fatal_recall": 0.4839,
+        "test fatal_precision": 0.0253
+      },
+      "model_file": "models/model1_logreg_tuned.joblib"
+    }
+  }
+}
